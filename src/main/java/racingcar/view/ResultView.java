@@ -1,4 +1,6 @@
-package racingcar;
+package racingcar.view;
+
+import racingcar.domain.RoundResult;
 
 import java.util.List;
 import java.util.Map;

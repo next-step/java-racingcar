@@ -1,5 +1,11 @@
 package racingcar;
 
+import racingcar.domain.Cars;
+import racingcar.domain.RacingGame;
+import racingcar.domain.RandomNumberGenerator;
+import racingcar.view.InputView;
+import racingcar.view.ResultView;
+
 public class RacingGameApplication {
 
     private static final int RANDOM_RANGE = 10;
