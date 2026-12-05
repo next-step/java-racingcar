@@ -10,32 +10,12 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 public class CarsTest {
 
-    @DisplayName("자동차가 1대이면 그 자동차가 우승이다. (위치 0 → 우승)")
-    @Test
-    public void test_1() {
-        Cars cars = new Cars(List.of(new Car(0, "john")));
-        assertThat(cars.getWinners()).containsExactly("john");
-    }
-
-    @DisplayName("자동차가 2대 이상일 때 한 대만 가장 앞서면 그 자동차만 우승이다. (위치 3, 1 → 앞선 쪽만 우승)")
-    @Test
-    public void test_2() {
-        Cars cars = new Cars(List.of(new Car(3, "john"), new Car(1, "tom")));
-        assertThat(cars.getWinners()).containsExactly("john");
-    }
-
-    @DisplayName("자동차가 2대 이상일 때 가장 앞선 위치가 같으면 모두 우승이다. (위치 3, 3 → 둘 다 우승)")
-    @Test
-    public void test_3() {
-        Cars cars = new Cars(List.of(new Car(3, "john"), new Car(3, "tom")));
-        assertThat(cars.getWinners()).containsExactly("john", "tom");
-    }
-
     @DisplayName("이름 개수만큼 자동차가 만들어진다. (이름 3개 → 3대)")
     @Test
     public void test_5() {
         Cars cars = Cars.fromNames(List.of("john", "tom", "jin"));
-        assertThat(cars.getWinners()).containsExactly("john", "tom", "jin");
+        assertThat(cars.getStatuses())
+                .containsExactly(new CarStatus("john", 0), new CarStatus("tom", 0), new CarStatus("jin", 0));
     }
 
     @DisplayName("이름이 중복되면 RuntimeException (john,john → 실패)")

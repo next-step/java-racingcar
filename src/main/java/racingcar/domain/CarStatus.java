@@ -20,6 +20,10 @@ public class CarStatus {
         return position;
     }
 
+    public boolean isAt(int position) {
+        return this.position == position;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;

@@ -3,6 +3,7 @@ package racingcar;
 import racingcar.domain.Cars;
 import racingcar.domain.RacingGame;
 import racingcar.domain.RandomNumberGenerator;
+import racingcar.domain.RoundResult;
 import racingcar.view.InputView;
 import racingcar.view.ResultView;
 
@@ -17,9 +18,11 @@ public class RacingGameApplication {
 
         RacingGame game = new RacingGame(cars, tryCount, new RandomNumberGenerator(RANDOM_RANGE));
         ResultView.viewResultTitle();
+        RoundResult result = null;
         while (!game.isEnd()) {
-            ResultView.viewRound(game.race());
+            result = game.race();
+            ResultView.viewRound(result);
         }
-        ResultView.viewWinners(game.getWinners());
+        ResultView.viewWinners(result.getWinners());
     }
 }

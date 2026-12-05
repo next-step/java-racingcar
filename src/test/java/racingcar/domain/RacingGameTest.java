@@ -7,7 +7,6 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
 
-import static java.util.Collections.max;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -30,8 +29,11 @@ public class RacingGameTest {
     @Test
     void test_2() {
         RacingGame game = new RacingGame(createCars(), 5, new RandomNumberGenerator(10));
-        game.race();
-        assertThat(max(game.getPositions())).isLessThanOrEqualTo(5);
+        RoundResult result = game.race();
+        while (!game.isEnd()) {
+            result = game.race();
+        }
+        assertThat(result.getStatuses()).allMatch(status -> status.getPosition() <= 5);
     }
 
     @DisplayName("이미 진행한 레이싱 게임을 다시 진행하면 RuntimeException")
@@ -50,8 +52,11 @@ public class RacingGameTest {
     @Test
     public void test_5() {
         RacingGame game = new RacingGame(Cars.fromNames(List.of("john")), 5, new RandomNumberGenerator(10));
-        game.race();
-        assertThat(game.getWinners()).containsExactly("john");
+        RoundResult result = game.race();
+        while (!game.isEnd()) {
+            result = game.race();
+        }
+        assertThat(result.getWinners()).containsExactly("john");
     }
 
     @DisplayName("한 번 진행하면 그 라운드의 자동차 상태를 알 수 있다. (4 → john 1, tom 1)")

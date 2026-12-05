@@ -43,10 +43,6 @@ public class Car {
         return name;
     }
 
-    public boolean isAt(int position) {
-        return this.position == position;
-    }
-
     public CarStatus toStatus() {
         return new CarStatus(name, position);
     }

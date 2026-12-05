@@ -1,7 +1,6 @@
 package racingcar.domain;
 
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 
@@ -33,30 +32,6 @@ public class Cars {
             cars.add(new Car(name));
         }
         return new Cars(cars);
-    }
-
-    public List<String> getWinners() {
-        int max = findMaxPosition();
-        List<Car> winningCars = findWinningCars(max);
-        return extractCarNames(winningCars);
-    }
-
-    private List<String> extractCarNames(List<Car> winningCars) {
-        List<String> names = new ArrayList<>();
-        for (Car car : winningCars) {
-            names.add(car.getName());
-        }
-        return names;
-    }
-
-    private List<Car> findWinningCars(int max) {
-        List<Car> winningCars = new ArrayList<>(cars);
-        winningCars.removeIf(car -> !car.isAt(max));
-        return winningCars;
-    }
-
-    private int findMaxPosition() {
-        return Collections.max(getPositions());
     }
 
     public void move(NumberGenerator generator) {
