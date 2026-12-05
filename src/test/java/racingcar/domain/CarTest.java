@@ -14,7 +14,7 @@ public class CarTest {
     @DisplayName("자동차의 최초 전진 상태는 0 이다.")
     @Test
     public void test_1() {
-        assertThat(new Car(0, "john").getPosition()).isEqualTo(0);
+        assertThat(new Car("john").getPosition()).isEqualTo(0);
     }
 
     @DisplayName("자동차에 4 이상의 값 명령을 내리면 자동차는 전진한다. : 4 명령 시 전진한다. (경계값)")
