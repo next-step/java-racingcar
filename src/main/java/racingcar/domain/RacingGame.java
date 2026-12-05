@@ -1,6 +1,5 @@
 package racingcar.domain;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class RacingGame {
@@ -8,7 +7,6 @@ public class RacingGame {
     private int remainingTryCount;
     private final Cars cars;
     private final NumberGenerator generator;
-    private final List<RoundResult> history = new ArrayList<>();
 
     public RacingGame(Cars cars, int tryCount, NumberGenerator generator) {
         validateTryCount(tryCount);
@@ -17,31 +15,17 @@ public class RacingGame {
         this.generator = generator;
     }
 
-    public void race() {
-        if (isFinished()) {
+    public RoundResult race() {
+        if (isEnd()) {
             throw new RuntimeException("이미 완료된 게임입니다.");
         }
-        while (!isFinished()) {
-            playRound();
-            recordRound();
-        }
-    }
-
-    public List<RoundResult> getRaceResult() {
-        return new ArrayList<>(history);
-    }
-
-    private boolean isFinished() {
-        return remainingTryCount == 0;
-    }
-
-    private void playRound() {
         cars.move(generator);
         remainingTryCount--;
+        return new RoundResult(cars.getPositionsByName());
     }
 
-    private void recordRound() {
-        history.add(new RoundResult(cars.getPositionsByName()));
+    public boolean isEnd() {
+        return remainingTryCount == 0;
     }
 
     private static void validateTryCount(int tryCount) {

@@ -16,8 +16,10 @@ public class RacingGameApplication {
         int tryCount = inputView.readTryCount();
 
         RacingGame game = new RacingGame(cars, tryCount, new RandomNumberGenerator(RANDOM_RANGE));
-        game.race();
-        ResultView.viewResult(game.getRaceResult());
+        ResultView.viewResultTitle();
+        while (!game.isEnd()) {
+            ResultView.viewRound(game.race());
+        }
         ResultView.viewWinners(game.getWinners());
     }
 }

@@ -38,18 +38,12 @@ public class RacingGameTest {
     @Test
     public void test_3() {
         RacingGame game = new RacingGame(createCars(), 5, new RandomNumberGenerator(10));
-        game.race();
+        while (!game.isEnd()) {
+            game.race();
+        }
         assertThatThrownBy(() -> game.race())
                 .isInstanceOf(RuntimeException.class)
                 .hasMessageContaining("이미 완료");
-    }
-
-    @DisplayName("N회 시도한 뒤 결과를 꺼내면 라운드별 기록이 N개다. (5회 → 5개)")
-    @Test
-    public void test_4() {
-        RacingGame game = new RacingGame(createCars(), 5, new RandomNumberGenerator(10));
-        game.race();
-        assertThat(game.getRaceResult()).hasSize(5);
     }
 
     @DisplayName("레이싱 게임이 끝나면 우승자 이름을 알 수 있다. (이름 1개 → 그 이름)")
