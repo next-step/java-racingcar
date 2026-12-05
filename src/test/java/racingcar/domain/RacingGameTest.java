@@ -54,4 +54,11 @@ public class RacingGameTest {
         assertThat(game.getWinners()).containsExactly("john");
     }
 
+    @DisplayName("한 번 진행하면 그 라운드의 자동차 상태를 알 수 있다. (4 → john 1, tom 1)")
+    @Test
+    public void test_6() {
+        RacingGame game = new RacingGame(Cars.fromNames(List.of("john", "tom")), 5, () -> 4);
+        assertThat(game.race().getStatuses()).containsExactly(new CarStatus("john", 1), new CarStatus("tom", 1));
+    }
+
 }

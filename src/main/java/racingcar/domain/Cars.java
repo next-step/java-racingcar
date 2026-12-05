@@ -3,9 +3,7 @@ package racingcar.domain;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 
 public class Cars {
 
@@ -67,12 +65,12 @@ public class Cars {
         }
     }
 
-    public Map<String, Integer> getPositionsByName() {
-        Map<String, Integer> positions = new LinkedHashMap<>();
+    public List<CarStatus> getStatuses() {
+        List<CarStatus> statuses = new ArrayList<>();
         for (Car car : cars) {
-            positions.put(car.getName(), car.getPosition());
+            statuses.add(car.toStatus());
         }
-        return positions;
+        return statuses;
     }
 
     public List<Integer> getPositions() {

@@ -1,9 +1,9 @@
 package racingcar.view;
 
+import racingcar.domain.CarStatus;
 import racingcar.domain.RoundResult;
 
 import java.util.List;
-import java.util.Map;
 
 public class ResultView {
 
@@ -19,9 +19,8 @@ public class ResultView {
     }
 
     public static void viewRound(RoundResult roundResult) {
-        Map<String, Integer> positions = roundResult.getPositions();
-        for (Map.Entry<String, Integer> entry : positions.entrySet()) {
-            System.out.println(entry.getKey() + " : " + POSITION_MARK.repeat(entry.getValue()));
+        for (CarStatus status : roundResult.getStatuses()) {
+            System.out.println(status.getName() + " : " + POSITION_MARK.repeat(status.getPosition()));
         }
         System.out.println();
     }

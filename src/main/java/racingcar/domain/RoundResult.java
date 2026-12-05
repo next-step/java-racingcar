@@ -1,30 +1,30 @@
 package racingcar.domain;
 
-import java.util.LinkedHashMap;
-import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class RoundResult {
 
-    private final Map<String, Integer> positions;
+    private final List<CarStatus> statuses;
 
-    public RoundResult(Map<String, Integer> positions) {
-        this.positions = new LinkedHashMap<>(positions);
+    public RoundResult(List<CarStatus> statuses) {
+        this.statuses = new ArrayList<>(statuses);
     }
 
-    public Map<String, Integer> getPositions() {
-        return new LinkedHashMap<>(positions);
+    public List<CarStatus> getStatuses() {
+        return new ArrayList<>(statuses);
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         RoundResult that = (RoundResult) o;
-        return positions.equals(that.positions);
+        return statuses.equals(that.statuses);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(positions);
+        return Objects.hash(statuses);
     }
 }

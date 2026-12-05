@@ -7,7 +7,6 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
-import static org.assertj.core.api.Assertions.entry;
 
 public class CarsTest {
 
@@ -62,11 +61,11 @@ public class CarsTest {
         assertThat(cars.getPositions()).containsExactly(3, 1);
     }
 
-    @DisplayName("자동차들의 이름별 위치를 순서대로 알 수 있다. (john 3, tom 1)")
+    @DisplayName("자동차들의 상태(이름, 위치)를 순서대로 알 수 있다. (john 3, tom 1)")
     @Test
     public void test_8() {
         Cars cars = new Cars(List.of(new Car(3, "john"), new Car(1, "tom")));
-        assertThat(cars.getPositionsByName()).containsExactly(entry("john", 3), entry("tom", 1));
+        assertThat(cars.getStatuses()).containsExactly(new CarStatus("john", 3), new CarStatus("tom", 1));
     }
 
     @DisplayName("4 이상의 값 명령을 내리면 모든 자동차가 전진한다. (4 → 위치 1, 1)")

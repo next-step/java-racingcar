@@ -21,7 +21,7 @@ public class RacingGame {
         }
         cars.move(generator);
         remainingTryCount--;
-        return new RoundResult(cars.getPositionsByName());
+        return new RoundResult(cars.getStatuses());
     }
 
     public boolean isEnd() {
