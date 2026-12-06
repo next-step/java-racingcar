@@ -1,5 +1,12 @@
 package racingcar;
 
+import racingcar.domain.Cars;
+import racingcar.domain.RacingGame;
+import racingcar.domain.RandomNumberGenerator;
+import racingcar.domain.RoundResult;
+import racingcar.view.InputView;
+import racingcar.view.ResultView;
+
 public class RacingGameApplication {
 
     private static final int RANDOM_RANGE = 10;
@@ -10,8 +17,12 @@ public class RacingGameApplication {
         int tryCount = inputView.readTryCount();
 
         RacingGame game = new RacingGame(cars, tryCount, new RandomNumberGenerator(RANDOM_RANGE));
-        game.race();
-        ResultView.viewResult(game.getRaceResult());
-        ResultView.viewWinners(game.getWinners());
+        ResultView.viewResultTitle();
+        RoundResult result = null;
+        while (!game.isEnd()) {
+            result = game.race();
+            ResultView.viewRound(result);
+        }
+        ResultView.viewWinners(result.getWinners());
     }
 }
