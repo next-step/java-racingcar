@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -10,11 +10,8 @@ public class Cars {
 
     private final List<Car> cars;
 
-    public Cars(List<String> names) {
-        this.cars = new ArrayList<>();
-        for (String name : names) {
-            this.cars.add(new Car(name));
-        }
+    public Cars(List<Car> cars) {
+        this.cars = List.copyOf(cars);
     }
 
     public List<Car> getCars() {

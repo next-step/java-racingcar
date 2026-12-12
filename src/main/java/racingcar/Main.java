@@ -1,23 +1,27 @@
 package racingcar;
 
+import racingcar.domain.RacingGame;
+import racingcar.domain.RandomNumberGenerator;
+import racingcar.domain.TurnResult;
+import racingcar.view.InputView;
+import racingcar.view.ResultView;
+
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        InputView inputView = new InputView();
-        List<String> carNames = inputView.readCarNames();
-        int tryCount = inputView.readTryCount();
+        List<String> carNames = InputView.readCarNames();
+        int tryCount = InputView.readTryCount();
 
         RacingGame racingGame = new RacingGame(carNames, tryCount);
 
-        List<TurnResult> history = racingGame.race(new RandomNumberGenerator());
+        ResultView.printHeader();
 
-        ResultView resultView = new ResultView();
-
-        resultView.printHeader();
-        for (TurnResult turnResult : history) {
-            resultView.printTurn(turnResult);
+        while (!racingGame.isEnd()) {
+            TurnResult turnResult = racingGame.race(new RandomNumberGenerator());
+            ResultView.printTurn(turnResult);
         }
-        resultView.printWinners(racingGame.winners());
+
+        ResultView.printWinners(racingGame.winners());
     }
 }

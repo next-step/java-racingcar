@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain;
 
 public class Car {
 
@@ -6,13 +6,18 @@ public class Car {
     private static final int MOVABLE_THRESHOLD = 4;
 
     private final String name;
-    private int position = 0;
+    private int position;
 
     public Car(String name) {
+        this(name, 0);
+    }
+
+    public Car(String name, int position) {
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("자동차 이름은 " + MAX_NAME_LENGTH + "글자를 넘을 수 없다.");
         }
         this.name = name;
+        this.position = position;
     }
 
     public String getName() {
