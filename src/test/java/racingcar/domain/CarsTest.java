@@ -21,7 +21,11 @@ class CarsTest {
     @DisplayName("한 번의 이동에서 자동차마다 각자의 값으로 움직인다")
     @Test
     void movesEachCarWithItsOwnNumber() {
-        Cars cars = new Cars(List.of(new Car("pobi", 1), new Car("crong", 0)));
+        Cars cars = new Cars(List.of(new Car("pobi"), new Car("crong")));
+        Iterator<Integer> numbers = List.of(4, 3).iterator();
+
+        cars.moveAll(numbers::next);
+
         assertThat(cars.getCars())
                 .extracting(Car::getPosition)
                 .containsExactly(1, 0);
