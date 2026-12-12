@@ -10,12 +10,24 @@ import static org.assertj.core.api.Assertions.*;
 
 class CarsTest {
 
-    @DisplayName("이름의 수만큼 자동차를 만든다")
+    @DisplayName("쉼표로 구분된 이름의 수만큼 자동차를 만든다")
     @Test
     void createsCars() {
-        Cars cars = new Cars(List.of(new Car("pobi"), new Car("crong"), new Car("honux")));
+        Cars cars = new Cars("pobi,crong,honux");
 
-        assertThat(cars.getCars()).hasSize(3);
+        assertThat(cars.getCars())
+                .extracting(Car::getName)
+                .containsExactly("pobi", "crong", "honux");
+    }
+
+    @DisplayName("쉼표가 없으면 자동차가 하나다")
+    @Test
+    void createsSingleCar() {
+        Cars cars = new Cars("pobi");
+
+        assertThat(cars.getCars())
+                .extracting(Car::getName)
+                .containsExactly("pobi");
     }
 
     @DisplayName("한 번의 이동에서 자동차마다 각자의 값으로 움직인다")

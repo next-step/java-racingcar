@@ -6,11 +6,10 @@ import racingcar.domain.TurnResult;
 import racingcar.view.InputView;
 import racingcar.view.ResultView;
 
-import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        List<String> carNames = InputView.readCarNames();
+        String carNames = InputView.readCarNames();
         int tryCount = InputView.readTryCount();
 
         RacingGame racingGame = new RacingGame(carNames, tryCount);

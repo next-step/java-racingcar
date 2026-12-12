@@ -8,10 +8,24 @@ import java.util.function.IntSupplier;
 
 public class Cars {
 
+    private static final String DELIMITER = ",";
+
     private final List<Car> cars;
+
+    public Cars(String names) {
+        this(toCars(names));
+    }
 
     public Cars(List<Car> cars) {
         this.cars = List.copyOf(cars);
+    }
+
+    private static List<Car> toCars(String names) {
+        List<Car> cars = new ArrayList<>();
+        for (String name : names.split(DELIMITER)) {
+            cars.add(new Car(name));
+        }
+        return cars;
     }
 
     public List<Car> getCars() {

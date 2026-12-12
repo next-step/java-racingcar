@@ -1,6 +1,5 @@
 package racingcar.domain;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.function.IntSupplier;
 
@@ -10,8 +9,8 @@ public class RacingGame {
     private final int tryCount;
     private int currentCount = 0;
 
-    public RacingGame(List<String> names, int tryCount) {
-        this.cars = new Cars(createCars(names));
+    public RacingGame(String carNames, int tryCount) {
+        this.cars = new Cars(carNames);
         this.tryCount = tryCount;
     }
 
@@ -27,13 +26,5 @@ public class RacingGame {
 
     public List<String> winners() {
         return cars.winners();
-    }
-
-    private List<Car> createCars(List<String> names) {
-        List<Car> carsList = new ArrayList<>();
-        for (String name : names) {
-            carsList.add(new Car(name));
-        }
-        return carsList;
     }
 }
