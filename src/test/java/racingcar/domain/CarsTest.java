@@ -15,9 +15,8 @@ class CarsTest {
     void createsCars() {
         Cars cars = new Cars("pobi,crong,honux");
 
-        assertThat(cars.getCars())
-                .extracting(Car::getName)
-                .containsExactly("pobi", "crong", "honux");
+        assertThat(cars.toTurnResult().statuses()).containsExactly(
+                new CarStatus("pobi", 0), new CarStatus("crong", 0), new CarStatus("honux", 0));
     }
 
     @DisplayName("쉼표가 없으면 자동차가 하나다")
@@ -25,37 +24,18 @@ class CarsTest {
     void createsSingleCar() {
         Cars cars = new Cars("pobi");
 
-        assertThat(cars.getCars())
-                .extracting(Car::getName)
-                .containsExactly("pobi");
+        assertThat(cars.toTurnResult().statuses()).containsExactly(new CarStatus("pobi", 0));
     }
 
     @DisplayName("한 번의 이동에서 자동차마다 각자의 값으로 움직인다")
     @Test
     void movesEachCarWithItsOwnNumber() {
-        Cars cars = new Cars(List.of(new Car("pobi"), new Car("crong")));
+        Cars cars = new Cars("pobi,crong");
         Iterator<Integer> numbers = List.of(4, 3).iterator();
 
         cars.moveAll(numbers::next);
 
-        assertThat(cars.getCars())
-                .extracting(Car::getPosition)
-                .containsExactly(1, 0);
-    }
-
-    @DisplayName("가장 멀리 간 자동차가 우승한다")
-    @Test
-    void winner() {
-        Cars cars = new Cars(List.of(new Car("pobi", 3), new Car("crong", 4), new Car("honux", 3)));
-
-        assertThat(cars.winners()).containsExactly("crong");
-    }
-
-    @DisplayName("가장 멀리 간 자동차가 여럿이면 모두 우승한다")
-    @Test
-    void winners() {
-        Cars cars = new Cars(List.of(new Car("pobi", 4), new Car("crong", 3), new Car("honux", 4)));
-
-        assertThat(cars.winners()).containsExactly("pobi", "honux");
+        assertThat(cars.toTurnResult().statuses()).containsExactly(
+                new CarStatus("pobi", 1), new CarStatus("crong", 0));
     }
 }

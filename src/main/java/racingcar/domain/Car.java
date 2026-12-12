@@ -9,29 +9,20 @@ public class Car {
     private int position;
 
     public Car(String name) {
-        this(name, 0);
-    }
-
-    public Car(String name, int position) {
         if (name.length() > MAX_NAME_LENGTH) {
             throw new IllegalArgumentException("자동차 이름은 " + MAX_NAME_LENGTH + "글자를 넘을 수 없다.");
         }
         this.name = name;
-        this.position = position;
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public int getPosition() {
-        return position;
     }
 
     public void move(int number) {
         if (canMove(number)) {
             position++;
         }
+    }
+
+    public CarStatus toCarStatus() {
+        return new CarStatus(name, position);
     }
 
     private boolean canMove(int number) {

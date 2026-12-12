@@ -25,6 +25,6 @@ public class RacingGame {
     }
 
     public List<String> winners() {
-        return cars.winners();
+        return cars.toTurnResult().winners();
     }
 }
