@@ -1,4 +1,7 @@
-package racingcar;
+package racingcar.view;
+
+import racingcar.domain.CarStatus;
+import racingcar.domain.TurnResult;
 
 import java.util.List;
 
@@ -7,20 +10,22 @@ public class ResultView {
     private static final String NAME_POSITION_DELIMITER = " : ";
     private static final String WINNER_POSITION_DELIMITER = ", ";
 
+    private ResultView() {
+    }
 
-    public void printHeader() {
+    public static void printHeader() {
         System.out.println();
         System.out.println("실행 결과");
     }
 
-    public void printTurn(TurnResult turnResult) {
+    public static void printTurn(TurnResult turnResult) {
         for (CarStatus status : turnResult.statuses()) {
             System.out.println(toLine(status));
         }
         System.out.println();
     }
 
-    public void printWinners(List<String> winners) {
+    public static void printWinners(List<String> winners) {
         System.out.println(toWinnerMessage(winners));
     }
 

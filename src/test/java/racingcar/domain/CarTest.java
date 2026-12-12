@@ -1,4 +1,4 @@
-package racingcar;
+package racingcar.domain;
 
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -14,7 +14,8 @@ class CarTest {
     @Test
     void initialPosition() {
         Car car = new Car("pobi");
-        assertThat(car.getPosition()).isEqualTo(0);
+
+        assertThat(car.toCarStatus()).isEqualTo(new CarStatus("pobi", 0));
     }
 
     @DisplayName("값이 4 이상이면 전진하고 3 이하면 전진하지 않는다")
@@ -25,7 +26,7 @@ class CarTest {
 
         car.move(number);
 
-        assertThat(car.getPosition()).isEqualTo(expected);
+        assertThat(car.toCarStatus()).isEqualTo(new CarStatus("pobi", expected));
     }
 
     @DisplayName("자동차는 5자 이하의 이름을 가진다")
@@ -33,7 +34,8 @@ class CarTest {
     @ValueSource(strings = {"pobi", "crong"})
     void hasName(String name) {
         Car car = new Car(name);
-        assertThat(car.getName()).isEqualTo(name);
+
+        assertThat(car.toCarStatus().name()).isEqualTo(name);
     }
 
     @DisplayName("자동차 이름이 5자를 넘으면 예외가 발생한다")
